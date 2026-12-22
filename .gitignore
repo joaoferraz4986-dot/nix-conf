@@ -1,7 +1,2 @@
-# Resultados locais de nix build / nixos-rebuild
 result
 result-*
-
-# Evidence directories (excluídas dos commits por contrato)
-.superpowers/sdd/
-docs/superpowers/
