@@ -35,14 +35,11 @@ let
         exit 0
       fi
 
-      # Repair missing tracked files without overwriting local content. This
-      # also clears stale skip-worktree flags left by manual working-tree edits.
+      # Clear stale skip-worktree flags and restore missing tracked files.
       ${git} -C "$directory" update-index --no-skip-worktree --no-assume-unchanged -- . || exit 75
       ${git} -C "$directory" checkout-index -a --ignore-skip-worktree-bits || exit 75
 
-      # Pull only fast-forward changes. Local notes are never overwritten by a
-      # login hook; the last valid checkout remains usable if networking or
-      # remote history is unavailable.
+      # Fast-forward only; never overwrite local notes.
       ${git} -C "$directory" fetch --prune origin || exit 75
       remote_head="$(${git} -C "$directory" symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || true)"
       branch="''${remote_head#origin/}"
@@ -52,7 +49,7 @@ let
     '';
 
   syncVault = syncRepository {
-    repository = "https://github.com/Joaoferraz-byte/Vault.git";
+    repository = "https://github.com/joaoferraz4986-dot/Vault.git";
     directory = vaultDirectory;
     label = "vault";
   };
@@ -83,7 +80,7 @@ let
 
       if ! ${git} -C "$directory" fetch --prune origin >"$fetch_log" 2>&1; then
         if grep -qiE 'authentication failed|could not read Username|permission denied|repository not found|terminal prompts disabled|access denied' "$fetch_log"; then
-          notify "Autenticação do Vault necessária" "Configure o acesso Git de joaoferraz-byte e tente abrir o Vault novamente."
+          notify "Autenticação do Vault necessária" "Configure o acesso Git de joaoferraz4986-dot e tente abrir o Vault novamente."
         else
           notify "Falha ao sincronizar o Vault" "$(tail -n 1 "$fetch_log")"
         fi
@@ -170,24 +167,6 @@ let
       exit 0
     fi
 
-    areas=(
-      "00 - Black Box"
-      "01 - Source Notes"
-      "02 - Projects"
-      "03 - Daily Notes"
-      "04 - Xournal++"
-      "05 - References"
-      "06 - Config"
-    )
-    area_count=0
-    for area in "''${areas[@]}"; do
-      [[ -d "$directory/$area" ]] && area_count=$((area_count + 1))
-    done
-    if (( area_count < ''${#areas[@]} )); then
-      log "integrity guard: canonical areas missing ($area_count/''${#areas[@]}); skip save"
-      exit 0
-    fi
-
     working_files="$(${pkgs.findutils}/bin/find "$directory" -type f ! -path "$directory/.git/*" | ${pkgs.coreutils}/bin/wc -l)"
     if (( working_files < 20 )); then
       log "integrity guard: suspiciously small checkout ($working_files files); skip save"
@@ -228,7 +207,7 @@ let
       log "vault clean after stage; nothing to commit"
       exit 0
     fi
-    if ! ${git} -C "$directory" -c user.name="joaoferraz-byte" -c user.email="joaoferraz467@gmail.com" commit -m "chore: sync notes $(${date} '+%Y-%m-%d %H:%M:%S %z')"; then
+    if ! ${git} -C "$directory" -c user.name="joaoferraz4986-dot" -c user.email="joaoferraz4986@gmail.com" commit -m "chore: sync notes $(${date} '+%Y-%m-%d %H:%M:%S %z')"; then
       log "git commit failed"
       exit 0
     fi
@@ -266,9 +245,7 @@ in
   systemd.user.services.vault-sync = mkSyncService "Sync the Markdown vault repository" syncVault;
   systemd.user.timers.vault-sync = mkSyncTimer "vault-sync";
 
-  # A remain-after-exit oneshot has no polling process. systemd invokes
-  # ExecStop when graphical-session.target is torn down on logout or a graceful
-  # poweroff, providing the final git add/commit/push opportunity.
+  # Commit and push notes when graphical-session.target stops.
   systemd.user.services.vault-save-on-session-stop = {
     Unit = {
       Description = "Save and push the Markdown vault when the user session stops";

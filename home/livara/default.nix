@@ -11,7 +11,7 @@
       set -Eeuo pipefail
       export GIT_TERMINAL_PROMPT=0
       directory="${booksDirectory}"
-      repository="https://github.com/Joaoferraz-byte/Books.git"
+      repository="https://github.com/joaoferraz4986-dot/Books.git"
       revision="c6003b42654dae65d5d3e2a7d68d7cab8b573dea"
       mkdir -p "$(dirname "$directory")"
       if [[ -d "$directory/.git" ]]; then
@@ -63,8 +63,7 @@ in
     tray = "never";
   };
 
-  # NoDisplay .desktop override ensures EasyEffects never appears in the launcher
-  # even if an application launcher ignores user-state filters.
+  # Hide EasyEffects from application launchers.
   xdg.dataFile."applications/com.github.wwmm.easyeffects.desktop".text = ''
     [Desktop Entry]
     Type=Application
@@ -76,7 +75,7 @@ in
     NoDisplay=true
   '';
 
-  # Profile icon for AccountsService and greeter profile cards.
+  # Profile icon for AccountsService and greeter.
   home.file.".face.icon".source = ./assets/livara-profile-icon.jpg;
 
   home.activation.livaraDataDirectories = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
