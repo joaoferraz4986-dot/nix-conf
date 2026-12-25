@@ -56,8 +56,6 @@ let
     default = "ddg";
   };
 
-  # One Zen profile owns four Spaces, each with its own container and Essentials.
-  # Shared preferences and the shell-generated userChrome import.
   zenProfileSettings = {
     "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
     "layout.css.prefers-color-scheme.content-override" = 2;
@@ -73,7 +71,6 @@ let
     "zen.window-sync.sync-only-pinned-tabs" = true;
   };
 
-  # One profile-local container per Space keeps each Essentials strip isolated.
   zenContainers = {
     Personal = {
       id = 1;
@@ -93,7 +90,7 @@ let
     };
   };
 
-  # Seed only a valid empty session store; the upstream writer performs the merge.
+  # Seed an empty session store only if missing or malformed.
   zenSessionBootstrap = pkgs.writeShellApplication {
     name = "bootstrap-zen-session-store";
     runtimeInputs = with pkgs; [
@@ -109,7 +106,7 @@ let
       profile_dir="${config.xdg.configHome}/zen/$profile"
       sessions_file="$profile_dir/zen-sessions.jsonlz4"
 
-      # Ignore empty or malformed stores after interrupted shutdowns.
+      # Remove empty or malformed stores after interrupted shutdowns.
       if [[ -s "$sessions_file" ]]; then
         json_tmp="$(mktemp)"
         if mozlz4a -d "$sessions_file" "$json_tmp" >/dev/null 2>&1 \
@@ -120,7 +117,7 @@ let
         rm -f "$json_tmp"
       fi
 
-      # Never seed a live profile; close Zen and rerun the switch instead.
+      # Skip if Zen is currently running.
       if pgrep -x zen >/dev/null 2>&1 \
         || pgrep -x zen-beta >/dev/null 2>&1 \
         || pgrep -x zen-twilight >/dev/null 2>&1; then
@@ -164,8 +161,6 @@ in
     enable = true;
     policies = mozillaPolicies;
 
-    # One profile contains four Spaces; each maps to one container and four Essentials.
-    # Close Zen before switching so the writer can merge session state safely.
     profiles = {
       "${zenProfileName}" = {
         id = 0;
@@ -335,7 +330,6 @@ in
     };
   };
 
-  # Seed the profile store after the write boundary and before the upstream writer.
   home.activation.bootstrapZenSessionStores =
     lib.hm.dag.entryBetween
       [
@@ -348,7 +342,6 @@ in
         ${zenSessionBootstrap}/bin/bootstrap-zen-session-store
       '';
 
-  # Shared extension policy for Firefox and Zen; Firefox also gets Adaptive Tab Bar Colour.
   programs.firefox = {
     enable = true;
     policies = firefoxPolicies;
@@ -381,7 +374,7 @@ in
     syntaxHighlighting.enable = true;
     shellAliases = {
       ll = "ls -l";
-      update = "cd ~/.config/nixos && ./install.sh";
+      update = "cd ~/.config/nix-conf && ./install.sh";
     };
     history = {
       size = 10000;
@@ -412,8 +405,7 @@ in
     ]
     ++ lib.optionals studyPlannerEnabled [ studyPlanner ];
 
-  # Native Xournal++ files are mutable; seed them once after HM links exist and
-  # keep only the document-name preference aligned on later activations.
+  # Seed missing Xournal++ files once and keep defaultSaveName aligned.
   xdg.configFile."xournalpp/.livara-managed".text = "Managed by Home Manager; missing native files are seeded once and defaultSaveName is aligned during activation.\n";
   xdg.configFile."xournalpp/default_template.tex".source =
     "${inputs.xournal-conf}/xournalpp/default_template.tex";
@@ -452,8 +444,7 @@ in
     PaperColor=30,30,30
   '';
 
-  # Restore the native Nautilus desktop entry at user priority.
-  # DBusActivatable=false keeps launches on the declared executable.
+  # Keep DBusActivatable=false so Nautilus launches via the declared Exec.
   home.file.".local/share/applications/org.gnome.Nautilus.desktop".text = ''
     [Desktop Entry]
     Name=Files
@@ -523,8 +514,7 @@ in
     ];
   };
 
-  # Keep implementation/configuration helpers out of the application launcher.
-  # NoDisplay preserves their desktop entries for MIME/actions and diagnostics.
+  # Hide helper/config tools from launchers while keeping MIME/actions.
   xdg.desktopEntries = {
     qt5ct = {
       name = "Qt5 Settings";
@@ -615,7 +605,6 @@ in
       "application/zip" = [ "org.gnome.FileRoller.desktop" ];
       "application/x-7z-compressed" = [ "org.gnome.FileRoller.desktop" ];
       "application/gzip" = [ "org.gnome.FileRoller.desktop" ];
-      # Nautilus is the native GTK/GVFS directory opener.
       "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
     };
   };
@@ -624,8 +613,7 @@ in
     enable = true;
     createDirectories = true;
     setSessionVariables = true;
-    # niri has no desktop-icons concept; suppress the XDG Desktop dir so
-    # Home Manager does not create an empty ~/Desktop every activation.
+    # Suppress ~/Desktop since Niri has no desktop icons.
     desktop = null;
     publicShare = null;
     pictures = "${config.home.homeDirectory}/Pictures";

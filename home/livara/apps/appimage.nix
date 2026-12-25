@@ -14,9 +14,7 @@ let
       exit 66
     fi
 
-    # A file manager can pass a downloaded AppImage without the executable bit.
-    # Grant it only to the file explicitly selected by the user; never modify
-    # a store path or silently search/execute another file.
+    # Grant +x only to the explicitly selected file when writable.
     if [ ! -x "$appimage" ]; then
       if [ -w "$appimage" ]; then
         chmod u+x "$appimage"
@@ -32,13 +30,7 @@ let
       exit 69
     }
 
-    # On NixOS, Firejail's native `--appimage` path mounts the image but
-    # launches its generic /bin/bash and dynamic linker directly. Generic
-    # AppImages then fail because NixOS does not provide the traditional FHS.
-    # Use the official NixOS appimage-run/bwrap compatibility layer as the
-    # inner runner, and keep Firejail as the outer network/capability sandbox.
-    # Do not enable Firejail seccomp here: appimage-run needs bwrap namespace
-    # operations (mount/pivot_root) to construct the FHS environment.
+    # Run appimage-run inside Firejail without seccomp so bwrap can set up the FHS.
     exec "$firejail_bin" \
       --quiet \
       --noprofile \
