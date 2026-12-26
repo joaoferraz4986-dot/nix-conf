@@ -2,28 +2,17 @@
 let
   home = config.home.homeDirectory;
 
-  # Livara-Kora is the Kora icon theme with a stable local places directory.
-  # The main folder-view icons are assigned by GIO named metadata; bookmarks
-  # remain owned by Nautilus itself.
-  #
-  # Kora provides the native full-colour and symbolic place shapes. We copy
-  # both directories locally so the main Nautilus view does not depend on a
-  # second Inherits lookup under /nix/store.
+  # Livara-Kora bundles Kora's places icons with custom symbolic sidebar icons.
   livaraKoraIconTheme = pkgs.runCommand "livara-kora-icon-theme" { } ''
     theme="$out/share/icons/Livara-Kora"
     kora="${pkgs.kora-icon-theme}/share/icons/kora"
 
-    # ---- 1. Copy ALL of Kora's places/ (full-colour + symbolic) ----
-      # This makes Livara-Kora self-consistent: every standard place icon
-    # resolves within the theme itself. Copy both variants so custom folder
-    # identities work in normal views and symbolic bookmark/sidebar views.
     mkdir -p "$theme/places"
     cp -r "$kora/places/scalable" "$theme/places/scalable"
     cp -r "$kora/places/symbolic" "$theme/places/symbolic"
     chmod -R u+w "$theme/places/scalable" "$theme/places/symbolic"
     rm -f "$theme/places/scalable/folder-public.svg" "$theme/places/symbolic/folder-public-symbolic.svg"
 
-    # ---- 2. index.theme — declare both place directories ----
     cat > "$theme/index.theme" <<'EOF'
 [Icon Theme]
 Name=Livara Kora
@@ -47,27 +36,11 @@ MaxSize=512
 Type=Scalable
 EOF
 
-    # ---- 3. starred-symbolic alias ----
-    # Kora ships emblem-favorite-symbolic while GTK consumers may request
-    # starred-symbolic. Symlink it into the symbolic places dir.
+    # Alias starred-symbolic to Kora's emblem-favorite-symbolic.
     ln -sf "$kora/emblems/symbolic/emblem-favorite-symbolic.svg" \
       "$theme/places/symbolic/starred-symbolic.svg"
 
-    # ---- 4. Special symbolic bookmark icons ----
-    # Kora ships full-colour scalable icons for these places.  Pictures also
-    # has a native symbolic variant; for the other custom folders we draw
-    # purpose-specific symbolic shapes that match Kora's icon language rather
-    # than using a generic folder outline with a glyph.
-    #
-    # Kora symbolic style (confirmed from source):
-    #   viewBox="0 0 36 36"
-    #   fill="currentColor" class="ColorScheme-Text"
-    #   fill-opacity .71 (primary) / .5 (secondary) / .4 / .15 (tertiary)
-    #   Purpose-specific shape, not a folder outline
-
-    # folder-applications-symbolic — a 3×3 app grid (the freedesktop
-    # "applications" concept).  Drawn as a grid of rounded squares, the
-    # canonical symbolic for an app launcher / applications folder.
+    # Custom symbolic bookmark icons matching Kora's style.
     cat > "$theme/places/symbolic/folder-applications-symbolic.svg" <<'SVG'
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
  <defs>
@@ -89,9 +62,6 @@ EOF
 </svg>
 SVG
 
-    # folder-private-symbolic — a padlock, the universal symbolic for
-    # private/encrypted/vault.  Drawn as a lock body + shackle, matching
-    # Kora's system-lock-screen-symbolic visual weight.
     cat > "$theme/places/symbolic/folder-private-symbolic.svg" <<'SVG'
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
  <defs>
@@ -105,9 +75,6 @@ SVG
 </svg>
 SVG
 
-    # folder-projects-symbolic — a clipboard with a checkmark, the symbolic
-    # for a project/task folder.  Drawn as a clipboard (board + clip) with
-    # a checkmark, echoing Kora's task/checklist symbology.
     cat > "$theme/places/symbolic/folder-projects-symbolic.svg" <<'SVG'
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
  <defs>
@@ -121,8 +88,6 @@ SVG
 </svg>
 SVG
 
-    # Restored historical Wallpapers bookmark icon: an image frame with a
-    # sun/mountain motif. It is distinct from Pictures' native symbolic icon.
     cat > "$theme/places/symbolic/folder-images-symbolic.svg" <<'SVG'
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
  <defs>
@@ -136,15 +101,12 @@ SVG
 </svg>
 SVG
 
-    # Normal Nautilus navigation uses special full-colour scalable icons.
+    # Full-colour scalable icons for normal Nautilus navigation.
     for icon in folder-applications folder-private folder-projects folder-pictures folder-image; do
       cp "$kora/places/scalable/$icon.svg" "$theme/places/scalable/$icon.svg"
     done
 
-    # Books and Games use Kora's native full-colour folder artwork. Kora
-    # names its native music artwork in the singular; copy it under the
-    # plural semantic name used by our GIO metadata mapping. Navigation now
-    # uses the exact Kora artwork, while bookmarks remain a separate contract.
+    # Map Kora's singular folder-music.svg to folder-musics.svg.
     cp "$kora/places/scalable/folder-books.svg" \
       "$theme/places/scalable/folder-books.svg"
     cp "$kora/places/scalable/folder-games.svg" \
@@ -152,7 +114,6 @@ SVG
     cp "$kora/places/scalable/folder-music.svg" \
       "$theme/places/scalable/folder-musics.svg"
 
-    # The symbolic assets below are the separate sidebar/bookmark contract.
     cat > "$theme/places/symbolic/folder-books-symbolic.svg" <<'SVG'
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill="currentColor" fill-opacity=".71" d="M7 7h8l2 3h12v19H7z"/><path fill="currentColor" fill-opacity=".5" d="M13 13h3v12h-3zm5 0h3v12h-3zm5 0h3v12h-3z"/></svg>
 SVG
@@ -164,9 +125,7 @@ SVG
 SVG
   '';
 
-  # GIO stores per-folder named icons in the GVfs metadata database. This is
-  # deliberately a user-session unit rather than a build-time mutation: the
-  # directories are user data and may not exist during Nix evaluation.
+  # Apply per-folder GIO icons at session start.
   specialFolderIcons = pkgs.writeShellScript "livara-nautilus-special-folder-icons" ''
     set -u
     gio="${pkgs.glib}/bin/gio"
@@ -184,8 +143,6 @@ SVG
       path="''${spec%|*}"
       icon="''${spec##*|}"
       [ -d "$path" ] || continue
-      # The historical path sets only the named icon for the actual folder.
-      # Nautilus does not currently use this metadata for bookmark rows.
       if ! "$gio" set -t string "$path" metadata::custom-icon-name "$icon"; then
         printf 'Could not set custom icon %s on %s\n' "$icon" "$path" >&2
         failed=1
@@ -206,8 +163,6 @@ in
   systemd.user.services.livara-nautilus-special-folder-icons = {
     Unit = {
       Description = "Apply semantic Kora icons to Livara folders";
-      # Canonical niri pattern: order on graphical-session.target, pull in
-      # via niri.service.  See the session ownership comment in home.nix.
       After = [ "graphical-session.target" ];
       PartOf = [ "graphical-session.target" ];
     };
@@ -227,9 +182,7 @@ in
     size = 26;
   };
 
-  # Nautilus' patched bookmark model reads this URI -> symbolic-icon map.
-  # It affects only the sidebar; normal folder navigation keeps its own
-  # full-colour `metadata::custom-icon-name` path above.
+  # URI -> symbolic-icon map read by the patched Nautilus bookmark sidebar.
   home.file.".config/nautilus/bookmark-icons".text = ''
     # URI<TAB>symbolic icon name
     file://${home}/Books	folder-books-symbolic
@@ -277,8 +230,6 @@ in
   };
 
   home.sessionVariables = {
-    # The desktop is intentionally dark-only. The palette synchronizer owns
-    # colors; these variables enforce the toolkit color-scheme contract.
     QT_ICON_THEME = "Livara-Kora";
     QS_ICON_THEME = "Livara-Kora";
   };
