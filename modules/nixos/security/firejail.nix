@@ -1,8 +1,6 @@
 { pkgs, ... }: {
   flake.nixosModules.firejail = { pkgs, ... }: {
-    # The upstream Vesktop profile already grants Notifications and portal access.
-    # Its join-or-start rule rejects late D-Bus CLI options, so extra policy lives
-    # in the profile-local include loaded before that rule.
+    # Extra D-Bus rule loaded before Vesktop's join-or-start policy.
     environment.etc."firejail/vesktop.local".text = ''
       dbus-user.talk org.kde.StatusNotifierWatcher
     '';

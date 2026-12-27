@@ -20,16 +20,12 @@
     networking.hostName = "latitude";
     networking.networkmanager = {
       enable = true;
-      # The diagnostic showed iwlwifi missed beacons and repeated handshake
-      # timeouts. Disable NM Wi-Fi power saving to test the unstable-link
-      # hypothesis; this does not toggle the global radio state.
+      # Disable Wi-Fi power saving for iwlwifi stability.
       wifi.powersave = false;
     };
 
-    # Niri is the sole compositor and the selected shell owns visual surfaces.
     desktop.profile.compositor = "niri";
 
-    # Bluetooth is a laptop-only capability in the shared desktop setup.
     hardware.bluetooth = {
       enable = true;
       powerOnBoot = true;
@@ -59,11 +55,6 @@
 
     services.power-profiles-daemon.enable = true;
 
-    # GameMode: quando um jogo é lançado via gamemoderun, libera máximo de
-    # recursos (performance governor, boost de CPU/GPU). Quando nenhum jogo
-    # está ativo, o TLP segue gerenciando com economia máxima (powersave em
-    # bateria, balance_performance na AC). Isso não conflita com o TLP porque
-    # o GameMode apenas sobrescreve temporariamente enquanto o jogo roda.
     programs.gamemode = {
       enable = true;
       enableRenice = false;
@@ -84,8 +75,7 @@
       };
     };
 
-    # The MTM-1106/T501 tablet driver is a host capability, not a desktop-only
-    # helper. Keep the same customized digimend profile used by myMachine.
+    # MTM-1106/T501 tablet driver.
     services."mtm1106-mode" = {
       enable = true;
       mode = "daemon";

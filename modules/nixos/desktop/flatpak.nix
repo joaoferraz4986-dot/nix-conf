@@ -44,8 +44,6 @@
           { appId = "ai.storyteller.effectcraft"; origin = "flatpark"; }
         ];
 
-        # Keep declarative installs convergent without deleting unrelated apps
-        # that the user installed manually (for example additional Flatpaks).
         uninstallUnmanaged = false;
         update.onActivation = true;
         update.auto.enable = false;

@@ -106,7 +106,7 @@
           "GIO_USE_VFS=local"
         ];
 
-        # The local Nautilus patch adds the session-owned bookmark icon map.
+        # Adds support for ~/.config/nautilus/bookmark-icons.
         nixpkgs.overlays = [
           (final: prev: {
             nautilus = prev.nautilus.overrideAttrs (old: {
@@ -132,7 +132,6 @@
           options = "";
         };
 
-        # The console keymap is separate from the niri/XKB session layer.
         console.keyMap = cfg.consoleKeyMap;
 
         services.displayManager.defaultSession = lib.mkForce "niri";
@@ -140,9 +139,6 @@
         home-manager = {
           useGlobalPkgs = true;
           useUserPackages = true;
-          # The selected shell retains mutable runtime state under XDG_STATE_HOME.
-          # Keep one rolling Home Manager backup and replace it atomically on
-          # later activations instead of aborting when .backup already exists.
           backupFileExtension = "backup";
           overwriteBackup = true;
           extraSpecialArgs = {

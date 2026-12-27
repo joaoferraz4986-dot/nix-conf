@@ -5,8 +5,6 @@
       config = lib.mkIf (config.desktop.profile.compositor == "niri") {
         programs.niri.enable = true;
 
-        # The official module installs the CLI and the privileged
-        # gsr-kms-server wrapper needed by direct monitor capture (-w screen).
         programs.gpu-screen-recorder.enable = true;
 
         environment.systemPackages = with pkgs; [
