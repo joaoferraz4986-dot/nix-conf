@@ -33,13 +33,13 @@
       "locked": {
         "lastModified": 1797803162,
         "narHash": "sha256-zqXk8BWQAoIpstk4u2Qw5JKJk+91VqkdRUGG/jD52CQ=",
-        "owner": "Joaoferraz-byte",
+        "owner": "joaoferraz4986-dot",
         "repo": "ambxst-conf",
         "rev": "61348d1f9443103b69d2caa6037c916c2ec3a177",
         "type": "github"
       },
       "original": {
-        "owner": "Joaoferraz-byte",
+        "owner": "joaoferraz4986-dot",
         "repo": "ambxst-conf",
         "type": "github"
       }
@@ -315,13 +315,13 @@
       "locked": {
         "lastModified": 1788337724,
         "narHash": "sha256-7dtVPzP3GXiy6lcwQinauTekkhvdqlr90QpHCQMZLxw=",
-        "owner": "Joaoferraz-byte",
+        "owner": "joaoferraz4986-dot",
         "repo": "mesa-tomate-driver",
         "rev": "fae8f8e792522a196af2520ae303818c58aa3054",
         "type": "github"
       },
       "original": {
-        "owner": "Joaoferraz-byte",
+        "owner": "joaoferraz4986-dot",
         "repo": "mesa-tomate-driver",
         "type": "github"
       }
@@ -466,13 +466,13 @@
       "locked": {
         "lastModified": 1797809823,
         "narHash": "sha256-Bo6cqdV1CNOuRfVizAND900PTNmXWwRyZNwl4QfxJhs=",
-        "owner": "Joaoferraz-byte",
+        "owner": "joaoferraz4986-dot",
         "repo": "shell-conf",
         "rev": "bd6201f142bccdbcb411d055f4ee836fa60a7a23",
         "type": "github"
       },
       "original": {
-        "owner": "Joaoferraz-byte",
+        "owner": "joaoferraz4986-dot",
         "repo": "shell-conf",
         "type": "github"
       }
@@ -486,13 +486,13 @@
       "locked": {
         "lastModified": 1790083456,
         "narHash": "sha256-7xgy99ZHcFOoBBn5nxqfsGHTy3CTimAh+GFI3ZpeQew=",
-        "owner": "Joaoferraz-byte",
+        "owner": "joaoferraz4986-dot",
         "repo": "livara-study-planner",
         "rev": "836217c875db5b78b447541d4446e23504140edf",
         "type": "github"
       },
       "original": {
-        "owner": "Joaoferraz-byte",
+        "owner": "joaoferraz4986-dot",
         "repo": "livara-study-planner",
         "type": "github"
       }
@@ -634,16 +634,15 @@
         "nixvim": "nixvim"
       },
       "locked": {
-        "lastModified": 1797771441,
-        "narHash": "sha256-/x7rhSnNuK3Gbykaxy7kOo2+nIKgoDj7rwVx+QCi1mk=",
-        "ref": "refs/heads/main",
-        "rev": "b7d42e99472ddbe7260b1e494b92d6736408cc05",
-        "revCount": 162,
-        "type": "git",
-        "url": "file:///home/livara/connected/vim-conf"
+        "lastModified": 1795787283,
+        "narHash": "sha256-Z0DUHU0wA+N4fkviSDgEKaidEatnwFYWfLtuy0+MiX0=",
+        "owner": "joaoferraz4986-dot",
+        "repo": "vim-conf",
+        "rev": "dadb0575a8000146718700fa40aaa0d70375ea6a",
+        "type": "github"
       },
       "original": {
-        "owner": "Joaoferraz-byte",
+        "owner": "joaoferraz4986-dot",
         "repo": "vim-conf",
         "type": "github"
       }
@@ -653,13 +652,13 @@
       "locked": {
         "lastModified": 1797809819,
         "narHash": "sha256-GrKi3udQGJIkXOMcQTAzaDxsK49vg54b5GSpYlZmhLY=",
-        "owner": "Joaoferraz-byte",
+        "owner": "joaoferraz4986-dot",
         "repo": "xournal-conf",
         "rev": "a2d265ba2a46cb3f5c7f4d5bf72c3d7cf20eac14",
         "type": "github"
       },
       "original": {
-        "owner": "Joaoferraz-byte",
+        "owner": "joaoferraz4986-dot",
         "repo": "xournal-conf",
         "type": "github"
       }
