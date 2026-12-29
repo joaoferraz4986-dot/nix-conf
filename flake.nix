@@ -11,27 +11,27 @@
     };
 
     vim-conf = {
-      url = "github:Joaoferraz-byte/vim-conf";
+      url = "github:joaoferraz4986-dot/vim-conf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     shell-conf = {
-      url = "github:Joaoferraz-byte/shell-conf";
+      url = "github:joaoferraz4986-dot/shell-conf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     ambxst-conf = {
-      url = "github:Joaoferraz-byte/ambxst-conf";
+      url = "github:joaoferraz4986-dot/ambxst-conf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     xournal-conf = {
-      url = "github:Joaoferraz-byte/xournal-conf";
+      url = "github:joaoferraz4986-dot/xournal-conf";
       flake = false;
     };
 
     study-planner = {
-      url = "github:Joaoferraz-byte/livara-study-planner";
+      url = "github:joaoferraz4986-dot/livara-study-planner";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -43,7 +43,7 @@
     };
 
     mesa-tomate-driver = {
-      url = "github:Joaoferraz-byte/mesa-tomate-driver";
+      url = "github:joaoferraz4986-dot/mesa-tomate-driver";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
