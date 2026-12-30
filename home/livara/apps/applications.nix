@@ -53,7 +53,7 @@ let
   };
   browserSearch = {
     force = true;
-    default = "ddg";
+    default = "google";
   };
 
   zenProfileSettings = {
