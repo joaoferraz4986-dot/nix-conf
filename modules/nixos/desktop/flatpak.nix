@@ -40,12 +40,11 @@
           { appId = "ai.storyteller.photocraft"; origin = "flatpark"; }
           { appId = "ai.storyteller.deckcraft"; origin = "flatpark"; }
           { appId = "ai.storyteller.pdfcraft"; origin = "flatpark"; }
-          { appId = "ai.storyteller.designcraft"; origin = "flatpark"; }
           { appId = "ai.storyteller.effectcraft"; origin = "flatpark"; }
         ];
 
         uninstallUnmanaged = false;
-        update.onActivation = true;
+        update.onActivation = false;
         update.auto.enable = false;
 
         overrides.global = {

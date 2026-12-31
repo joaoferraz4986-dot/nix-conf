@@ -8,8 +8,6 @@
   ...
 }:
 let
-  studyPlanner = inputs.study-planner.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  studyPlannerEnabled = desktopProfile.studyPlanner or false;
   zenProfileName = "personal";
 
   amo = slug: "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
@@ -395,15 +393,12 @@ in
     enableZshIntegration = true;
   };
 
-  home.packages =
-    with pkgs;
-    [
-      nerd-fonts.jetbrains-mono
-      git
-      xournalpp
-      easyeffects
-    ]
-    ++ lib.optionals studyPlannerEnabled [ studyPlanner ];
+  home.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+    git
+    xournalpp
+    easyeffects
+  ];
 
   # Seed missing Xournal++ files once and keep defaultSaveName aligned.
   xdg.configFile."xournalpp/.livara-managed".text = "Managed by Home Manager; missing native files are seeded once and defaultSaveName is aligned during activation.\n";
@@ -458,20 +453,6 @@ in
     Categories=GNOME;GTK;Utility;Core;FileManager;
     MimeType=inode/directory;application/x-7z-compressed;application/zip;application/gzip;
   '';
-
-  xdg.desktopEntries.livara-study-planner = lib.mkIf studyPlannerEnabled {
-    name = "Livara Study Planner";
-    genericName = "Study Schedule Planner";
-    comment = "Plan reusable study blocks and alternating cycles";
-    exec = "${studyPlanner}/bin/livara-study-planner gui";
-    terminal = false;
-    icon = "livara-study-planner";
-    type = "Application";
-    categories = [
-      "Education"
-      "Office"
-    ];
-  };
 
   xdg.desktopEntries."com.github.xournalpp.xournalpp" = {
     name = "Xournal++";
@@ -591,9 +572,6 @@ in
       noDisplay = true;
     };
   };
-
-  xdg.dataFile."icons/hicolor/scalable/apps/livara-study-planner.svg".source =
-    ../assets/livara-launcher-logo.svg;
 
   xdg.mimeApps = {
     enable = true;

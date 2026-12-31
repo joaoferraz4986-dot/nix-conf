@@ -3,6 +3,15 @@
     { pkgs, ... }:
     let
       _9router = pkgs.callPackage ../../../pkgs/9router/package.nix { };
+      mcpNixos = pkgs.mcp-nixos.override {
+        python3Packages = pkgs.python3Packages.overrideScope (
+          _: prev: {
+            fastmcp = prev.fastmcp.overridePythonAttrs (_: {
+              doCheck = false;
+            });
+          }
+        );
+      };
     in
     {
       nixpkgs.config.allowUnfree = true;
@@ -20,7 +29,7 @@
         manim-slides
         claude-code
         _9router
-        mcp-nixos
+        mcpNixos
         antigravity-cli
         antigravity-ide
         obsidian
@@ -33,9 +42,6 @@
         foliate
         telegram-desktop
         localsend
-
-        hydralauncher
-        heroic
 
         mpv
         file-roller

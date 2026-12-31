@@ -40,12 +40,19 @@
         self.nixosModules.niri
         inputs.stylix.nixosModules.stylix
         inputs.home-manager.nixosModules.home-manager
+        inputs.end4-conf.nixosModules.default
       ];
 
       options.desktop.profile.compositor = lib.mkOption {
         type = lib.types.enum [ "niri" ];
         default = "niri";
         description = "Wayland compositor/session used by the desktop profile.";
+      };
+
+      options.desktop.profile.shell = lib.mkOption {
+        type = lib.types.enum [ "ambxst" "end4" ];
+        default = "ambxst";
+        description = "Desktop shell used in the Niri session.";
       };
 
       options.desktop.profile.userName = lib.mkOption {
@@ -58,12 +65,6 @@
         type = lib.types.enum [ "latitude" "myMachine" ];
         default = "myMachine";
         description = "Named monitor policy consumed by the Home Manager adapter.";
-      };
-
-      options.desktop.profile.studyPlanner = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-        description = "Whether the Livara Study Planner is installed for this host.";
       };
 
       options.desktop.profile.keyboardLayout = lib.mkOption {
@@ -136,6 +137,11 @@
 
         services.displayManager.defaultSession = lib.mkForce "niri";
 
+        programs.end4 = lib.mkIf (cfg.shell == "end4") {
+          enable = true;
+          users = [ cfg.userName ];
+        };
+
         home-manager = {
           useGlobalPkgs = true;
           useUserPackages = true;
@@ -145,15 +151,26 @@
             inherit inputs self;
             userName = cfg.userName;
             desktopProfile = cfg;
-            shellName = "Ambxst";
-            ambxstPackage = inputs.ambxst-conf.packages.${pkgs.stdenv.hostPlatform.system}.default;
+            shellName = if cfg.shell == "end4" then "end4-pC" else "Ambxst";
+            ambxstPackage =
+              if cfg.shell == "ambxst" then
+                inputs.ambxst-conf.packages.${pkgs.stdenv.hostPlatform.system}.default
+              else
+                null;
           };
-          sharedModules = [
-            inputs.stylix.homeModules.stylix
-            inputs.ambxst-conf.homeModules.default
-            inputs.shell-conf.homeModules.default
-            inputs.nixvim.homeModules.nixvim
-          ];
+          sharedModules =
+            [
+              inputs.stylix.homeModules.stylix
+              inputs.nixvim.homeModules.nixvim
+            ]
+            ++ lib.optionals (cfg.shell == "ambxst") [
+              inputs.ambxst-conf.homeModules.default
+              inputs.shell-conf.homeModules.default
+            ]
+            ++ lib.optionals (cfg.shell == "end4") [
+              inputs.end4-conf.homeModules.default
+              { programs.end4.enable = true; }
+            ];
           users.${cfg.userName} = import ../../home/livara;
         };
       };

@@ -17,7 +17,7 @@
         desktop.profile.keyboardVariant = "";
         desktop.profile.consoleKeyMap = "ie";
         desktop.profile.monitorProfile = "latitude";
-        desktop.profile.studyPlanner = true;
+        desktop.profile.shell = "end4";
 
         nixpkgs.config.allowUnfree = true;
       }
