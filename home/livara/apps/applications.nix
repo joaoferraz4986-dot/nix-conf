@@ -8,6 +8,7 @@
   ...
 }:
 let
+  biblioAi = inputs.biblio-ai.packages.${pkgs.stdenv.hostPlatform.system}.default;
   zenProfileName = "personal";
 
   amo = slug: "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
@@ -398,6 +399,7 @@ in
     git
     xournalpp
     easyeffects
+    biblioAi
   ];
 
   # Seed missing Xournal++ files once and keep defaultSaveName aligned.

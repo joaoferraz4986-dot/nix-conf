@@ -25,13 +25,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    end4-conf = {
+      url = "github:joaoferraz4986-dot/end4-conf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     xournal-conf = {
       url = "github:joaoferraz4986-dot/xournal-conf";
       flake = false;
     };
 
-    study-planner = {
-      url = "github:joaoferraz4986-dot/livara-study-planner";
+    biblio-ai = {
+      url = "github:joaoferraz4986-dot/biblio-ai";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

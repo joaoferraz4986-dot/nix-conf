@@ -6,10 +6,12 @@ Configuração declarativa do NixOS (flake-parts + Home Manager) para dois hosts
 
 | Host | Perfil | Diferenças principais |
 |---|---|---|
-| `latitude` | Notebook (Intel) | Layout XKB `ie`, `keyd` para teclado externo Aitek, Bluetooth, escala do painel interno e `study-planner`. |
+| `latitude` | Notebook (Intel) | Layout XKB `ie`, `keyd` para teclado externo Aitek, Bluetooth e escala do painel interno. |
 | `myMachine` | Desktop (`limine`, AMD + NVIDIA) | Layout XKB `br(abnt2)`, driver NVIDIA, virtualização (libvirt) e descoberta dinâmica de monitores. |
 
-Os inputs externos (`ambxst-conf`, `shell-conf`, `vim-conf`, `xournal-conf`, `livara-study-planner`, `mesa-tomate-driver`) e os repositórios sincronizados (`Vault`, `Books`) apontam para a conta `joaoferraz4986-dot`.
+Os inputs externos (`ambxst-conf`, `end4-conf`, `shell-conf`, `vim-conf`, `xournal-conf`, `biblio-ai`, `mesa-tomate-driver`) e os repositórios sincronizados (`Vault`, `Books`) apontam para a conta `joaoferraz4986-dot`.
+
+O shell padrão é `ambxst`. Para testar o **end4-pC** (`end4-conf`), defina `desktop.profile.shell = "end4";` no host desejado (ex.: `hosts/latitude/default.nix`) e reconstrua com `./install.sh`.
 
 ## Estrutura
 
