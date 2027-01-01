@@ -145,11 +145,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798150686,
-        "narHash": "sha256-yXhziVRaVp6JSjfyo0gCl5SCdssUXk9fyYN8wZXSBxM=",
+        "lastModified": 1798226400,
+        "narHash": "sha256-PHg6P2e9Tl1Fo7Ij3uZ+ud44qVfGviuSTn3XBPjI3Y0=",
         "owner": "joaoferraz4986-dot",
         "repo": "biblio-ai",
-        "rev": "8b0e29a9459fdbd237a4d49c318d733a96904a84",
+        "rev": "5c6ae4d40cc02d13781e5f9a4bb352672ce830c4",
         "type": "github"
       },
       "original": {
